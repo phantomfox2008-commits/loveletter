@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fbc2eb, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            width: 550px;
+            z-index: 10;
+            position: absolute;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Screens */
+        #welcomeScreen {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        #mainContainer {
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            pointer-events: none;
+        }
+
+        .icon-large {
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-icon {
+            color: #ff4b82;
+            font-size: 65px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 75, 130, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #a61e4d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        /* Typewriter text styling */
+        #typewriter-text {
+            color: #343a40;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            min-height: 100px; /* Prevent jumping */
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: #e63946;
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 4px 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(230, 57, 70, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        #openBtn {
+            background: linear-gradient(45deg, #d6336c, #ff4b82);
+            color: white;
+            box-shadow: 0 8px 20px rgba(214, 51, 108, 0.3);
+            margin-top: 10px;
+        }
+
+        #openBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(214, 51, 108, 0.5);
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4b82, #ff758c);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 75, 130, 0.3);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 12px 25px rgba(255, 75, 130, 0.5);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.6);
+            color: #495057;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        #successMessage {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        #successMessage img {
+            width: 250px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Confetti Elements */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            z-index: 100;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+  <!-- Background Music (မိမိကြိုက်တဲ့ သီချင်း mp3 ဖိုင်ကို အောက်မှာ ချိ  တ်ပါ) -->
+    <audio id="bgMusic" loop>
+        <source src="Blue.mp3" type="audio/mpeg">  <!-- ဥပမာ: <source src="romantic-song.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <!-- Welcome Screen -->
+    <div class="container" id="welcomeScreen">
+        <div class="icon-large">💝</div>
+        <h1>A Special Gift...</h1>
+        <p style="color: #495057; margin-bottom: 30px;">For my baby..❤️</p>
+        <button class="btn" id="openBtn">Open✨</button>
+    </div>
+
+    <!-- Main Proposal Screen -->
+    <div class="container" id="mainContainer">
+        <div id="proposalContent">
+            <div class="heart-icon">❤️</div>
+            <h1>Happy 1.5 Years!</h1>
+            
+            <div id="typewriter-text"></div>
+            
+            <div class="buttons" id="actionButtons">
+                <button class="btn" id="yesBtn">ချစ်တယ် ❤️ </button>
+                <button class="btn" id="noBtn">ချစ်ဘူး 😢</button>
+            </div>
+        </div>
+
+        
+
+        <!-- Success Screen -->
+        <div id="successMessage">
+            <h1>Love You!❤️</h1>
+            <p style="font-size: 1.2rem; color: #495057;"> ပိုချစ်တယ်ပေပီ <3 </p>
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Cute Bears Kissing">
+        </div>
+    </div>
+
+    <script>
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const mainContainer = document.getElementById('mainContainer');
+        const openBtn = document.getElementById('openBtn');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalContent = document.getElementById('proposalContent');
+        const successMessage = document.getElementById('successMessage');
+        const actionButtons = document.getElementById('actionButtons');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Typewriter Effect စာသား
+        const textToType = "ပေပီလေးကိုအမြဲချစ်နေမှာပါနော်ပေပီ ပေပီလေးကိုနဲ့အမြဲရှိပြီးကိုအမှားတွေကိုနားလည်ပေးလိုများကြီးကျေးဇူးတင်ပါတယ် ကိုပေပိ့အတွက်များကြီးပိုကောင်းတဲ့သူဖြစ်အောင်ကြိုးစားသွားပါမယ်ကိုပေပီ ကိုဘဝထဲပေပီလေးရောက်လာလိုပျော်ပါတယ် နောက်လဲတူတူရှိသွားမယ်ကို့ပေပီ ပေပီရောကို့ကိုချစ်လား";
+        let i = 0;
+        let isTag = false;
+        let text = '';
+
+        function typeWriter() {
+            const el = document.getElementById("typewriter-text");
+            if (i < textToType.length) {
+                text = textToType.slice(0, i + 1);
+                el.innerHTML = text;
+                i++;
+                
+                // HTML tag တွေကို ကျော်ဖတ်ဖို့
+                if (textToType.charAt(i) === '<') isTag = true;
+                if (textToType.charAt(i) === '>') isTag = false;
+
+                let speed = isTag ? 0 : 40; // Tag တွေဆို မြန်မြန်ကျော်မယ်
+                setTimeout(typeWriter, speed);
+            } else {
+                // စာရိုက်လို့ပြီးရင် Button တွေကို ပေါ်လာစေမယ်
+                actionButtons.style.opacity = '1';
+            }
+        }
+
+        // Open Button Click 
+        openBtn.addEventListener('click', () => {
+            // Music ဖွင့်မယ် (ဖိုင်ချိတ်ထားရင်)
+            bgMusic.play().catch(e => console.log("Audio play prevented"));
+
+            // Animation နဲ့ ပြောင်းမယ်
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.transform = 'scale(1.2) translateY(-50px)';
+            welcomeScreen.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                mainContainer.style.opacity = '1';
+                mainContainer.style.transform = 'scale(1) translateY(0)';
+                mainContainer.style.pointerEvents = 'auto';
+                
+                // စာစရိုက်မယ်
+                setTimeout(typeWriter, 500);
+            }, 600);
+        });
+
+        // "No" Button Trick (More accurate positioning)
+        const moveNoBtn = () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.abs(x)}px`;
+            noBtn.style.top = `${Math.abs(y)}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveNoBtn);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // ဖုန်းမှာ နှိပ်လို့မရအောင် ကာကွယ်မယ်
+            moveNoBtn();
+        });
+
+        // "Yes" Button Click -> Confetti & Success Message
+        yesBtn.addEventListener('click', () => {
+            proposalContent.style.display = 'none';
+            successMessage.style.display = 'block';
+            createConfetti();
+        });
+
+        // အောင်ပွဲခံ Confetti ဖန်တီးမယ့် Function
+        function createConfetti() {
+            const colors = ['#ff4b82', '#ff758c', '#d6336c', '#fff', '#fecfef'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Randomize shape (circle or square)
+                if (Math.random() > 0.5) confetti.style.borderRadius = '50%';
+                
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                
+                document.body.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
